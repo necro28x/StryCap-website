@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>STRYCAP // Desk</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+--bg:#080808;--sb:#0b0b0b;--pn:#0e0e0e;--ln:#1c1c1c;--tx:#f2f2f2;--md:#a8a8a8;--dm:#6a6a6a;--rd:#ff2a2a;--rdbg:#2a0d0d;--hv:#131313;--sel:#171717}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.m,.kpi b,td.n,.top .clk{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.lb{font:500 10.5px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;color:var(--dm);text-transform:uppercase}
+:focus-visible{outline:2px solid var(--rd);outline-offset:2px}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{background:var(--sb);border-right:1px solid var(--ln);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;align-self:start;padding:16px 12px;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 22px}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--rd);display:grid;place-items:center;font-weight:600}
+.brand b{font-weight:500;font-size:15px;letter-spacing:.06em}
+.nl{padding:10px 12px 8px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:8px;color:var(--md);text-decoration:none;position:relative;font-size:14.5px}
+nav a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav a:hover{color:var(--tx)}nav a.on{background:var(--sel);color:var(--tx)}
+nav a.on:before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:2px;background:var(--rd)}
+.stat{margin-top:auto;border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+.stat div{display:flex;justify-content:space-between;margin-bottom:8px}
+.stat p{margin:0;font:12px/1.5 "JetBrains Mono",monospace;color:var(--dm)}
+.rdt{color:var(--rd)}
+.user{display:flex;gap:10px;align-items:center;padding:14px 6px 2px;border-top:1px solid var(--ln);margin-top:12px}
+.av{width:34px;height:34px;border-radius:50%;background:#1a1a1a;display:grid;place-items:center;font-size:12px;color:var(--md)}
+.user b{font-weight:400;font-size:13.5px;display:block}
+.top{display:flex;align-items:center;gap:14px;padding:12px 28px;border-bottom:1px solid var(--ln);min-height:62px}
+.crumb{flex:1;color:var(--dm);letter-spacing:.14em;font:12px "JetBrains Mono",monospace;text-transform:uppercase}.crumb b{color:var(--tx);font-weight:400;letter-spacing:0;text-transform:none;font:14px Inter}
+.srch{width:300px;position:relative}.srch input{padding-right:40px}.srch kbd{position:absolute;right:10px;top:9px;border:1px solid var(--ln);border-radius:4px;padding:1px 6px;color:var(--dm);font-size:11px}
+.pill{border:1px solid var(--ln);border-radius:8px;padding:9px 14px;font:11px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--md);white-space:nowrap}
+.clk{text-align:right;font-size:13px}.clk small{display:block;color:var(--dm);font-size:10.5px;letter-spacing:.12em}
+.pg{padding:32px 28px 40px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rd);margin-right:8px;vertical-align:middle}
+h1{font-size:36px;font-weight:500;letter-spacing:-.025em;margin:14px 0 8px}
+.sub{color:var(--md);margin:0;font-size:15px}
+.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ln);border-radius:14px;background:var(--pn);margin:24px 0 16px}
+.kpi div{padding:18px 20px;border-left:1px solid var(--ln)}.kpi div:first-child{border:0}
+.kpi b{display:block;font-weight:500;font-size:26px;margin:14px 0 6px;letter-spacing:-.02em}.kpi span{color:var(--dm);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:14px;min-width:0}
+.ph{padding:18px 20px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ph p{margin:6px 0 0;color:var(--dm);font-size:13px}.pb{padding:16px 20px}
+.w{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--dm);text-transform:uppercase;text-align:left;padding:14px 20px;white-space:nowrap}
+td{padding:14px 20px;border-top:1px solid var(--ln);white-space:nowrap;font-size:14px}tr:hover td{background:var(--hv)}
+td small{display:block;color:var(--dm);font-size:12.5px;margin-top:3px}td.n,th.r{text-align:right}
+.ch{font:500 10px "JetBrains Mono",monospace;letter-spacing:.1em;padding:2px 6px;border:1px solid var(--ln);border-radius:4px;color:var(--md);background:#141414;margin-left:8px;vertical-align:middle}
+.ch.rd{color:var(--rd);background:var(--rdbg);border-color:#3a1515}.ch.wh{color:var(--tx)}
+.neg{color:var(--rd)}.dm{color:var(--dm)}
+.btn{font:inherit;font-size:13px;background:var(--pn);color:var(--md);border:1px solid var(--ln);border-radius:8px;padding:8px 14px;min-height:38px;cursor:pointer}
+.btn:hover{color:var(--tx)}.btn.on{background:#1f1f1f;color:var(--tx)}.btn.pri{background:var(--tx);color:#000;font-weight:600;border-color:var(--tx)}
+.seg{display:flex;flex-wrap:wrap;gap:2px;border:1px solid var(--ln);border-radius:10px;padding:3px}.seg .btn{border:0;min-height:30px;padding:4px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;background:#0a0a0a;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:9px 12px;width:100%;min-height:40px}
+.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.f label{display:flex;flex-direction:column;gap:7px}.f .s2{grid-column:span 2}.f .s4{grid-column:1/-1}
+.tk{display:grid;grid-template-columns:1fr 2px 1fr;align-items:center;height:8px;flex:1}.tk i{height:16px;background:#2a2a2a}.tk u{display:flex;justify-content:flex-end}.tk span{display:block;height:6px;background:var(--tx)}.tk u span{background:var(--rd)}
+.lg{display:flex;align-items:center;gap:14px;padding:9px 0}.lg>span:first-child{width:110px;color:var(--md)}
+.msg{margin-top:12px;min-height:20px;color:var(--md);font-size:13px}
+.ban{margin:0;padding:9px 28px;background:#140d0d;border-bottom:1px solid #2a1515;color:var(--md);font-size:13px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.big{font:500 40px "JetBrains Mono",monospace;letter-spacing:-.03em;margin:10px 0}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dm);font:11px/1.7 "JetBrains Mono",monospace;letter-spacing:.06em}
+@media (max-width:900px){
+.shell{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 12px}
+.brand{padding:0 8px 0 0}.nl,.stat,.user{display:none}nav{flex-direction:row}nav a{white-space:nowrap;padding:8px 10px}nav a.on:before{display:none}
+.top{padding:10px 16px;flex-wrap:wrap}.srch{width:100%;order:5}.pg{padding:22px 16px}.ban{padding:9px 16px}
+.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div{border-top:1px solid var(--ln)}.two{grid-template-columns:1fr}.f{grid-template-columns:1fr 1fr}h1{font-size:28px}}
+
+/* Terminal extensions */
+nav{overflow-y:auto;min-height:0;scrollbar-width:thin}aside .stat{flex-shrink:0}aside .user{flex-shrink:0}
+nav .nl{padding-top:14px;padding-bottom:5px}nav a{padding:7px 12px;font-size:13px}nav a svg{width:16px;height:16px}
+.tspace{display:grid;gap:16px;margin-top:24px}.tpanel .pb{min-width:0}
+.tform{grid-template-columns:repeat(3,minmax(0,1fr))}.tactions{margin-top:14px}.tfilters{gap:12px;margin-bottom:14px}.tfilters input,.tfilters select{flex:1;min-width:150px;width:auto}.tcheck{display:flex;gap:8px;align-items:center;white-space:nowrap;color:var(--md)}.tcheck input{width:16px;min-width:16px;min-height:16px;accent-color:var(--rd)}
+.tmetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin:12px 0 18px}.tmetrics>div{background:var(--pn);padding:16px}.tmetrics b{display:block;font:500 22px JetBrains Mono,monospace;margin:9px 0 3px}.tmetrics small,.tnote{color:var(--md);font-size:12px}.tnote{line-height:1.6;margin:14px 0 2px}.talert{padding:12px 14px;margin-top:12px;border:1px solid #593030;background:#241313;color:#ffb2b2;border-radius:8px}
+.tchart{display:flex;flex-direction:column;gap:10px;margin:18px 0}.tbar{display:grid;grid-template-columns:minmax(60px,110px) minmax(0,1fr) minmax(65px,auto);align-items:center;gap:12px;font:12px JetBrains Mono,monospace;color:var(--md)}.tbar>div{height:12px;background:#1a1a1a;border-radius:3px;overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#a22c2c,var(--rd));border-radius:3px}.tbar>span:last-child{text-align:right}.tgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tgrid3 h3,.tpanel h3{font-size:14px;font-weight:500}.tlink{color:var(--tx);text-decoration:underline}.tpanel .w td{white-space:nowrap}.btn:disabled{opacity:.45;cursor:wait}.tpanel input:focus,.tpanel select:focus{border-color:#555}
+@media(max-width:900px){aside nav{overflow-y:visible;overflow-x:auto;flex-shrink:0}aside{max-width:100vw;overflow-x:auto}.tform{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid3{grid-template-columns:1fr}.tmetrics b{font-size:19px} .tfilters{flex-wrap:wrap}}
+@media(max-width:480px){.tform{grid-template-columns:1fr}.tmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tmetrics>div{padding:11px}.tbar{grid-template-columns:65px minmax(0,1fr) 70px;gap:6px}.pg{padding:20px 12px}.pb{padding:14px}.top{padding:12px}}
+</style></head><body>
+<div class="shell">
+<aside>
+ <div class="brand"><div class="logo">S</div><div><b>STRYCAP</b><div class="lb" style="margin-top:5px;font-size:9.5px">Sports finance</div></div></div>
+ <nav id="nav"></nav>
+ <div class="stat"><div><span class="lb">Record status</span><span class="lb rdt" id="cs">&#9679; --</span></div><p>Locked calls &middot; hash-chained</p></div>
+ <div class="user"><div class="av">JS</div><div><b>Jinay Shah</b><span class="lb" style="font-size:9.5px">Founder</span></div></div>
+</aside>
+<main>
+ <div class="top"><div class="crumb">Desk &nbsp;/&nbsp; <b id="cr">Overview</b></div>
+  <div class="srch"><input id="q" placeholder="Search team or league" aria-label="Search deals" autocomplete="off"><kbd>&crarr;</kbd></div>
+  <div class="pill" id="pl">&#9679; NO CALLS</div><div class="clk"><span id="ck">--:-- ET</span><small id="cd"></small></div></div>
+ <div class="ban" id="ban" hidden><span>SAMPLE DATA: synthetic numbers, not real deals.</span><button class="btn" id="clr">Clear sample data</button></div>
+ <div class="pg" id="pg"></div>
+</main></div>
+<script>
+let SES=null,ROLE=null,ERR="";
+const R=["overview","deals","evaluate","calls","record","method"],NM=["Overview","Deals","Evaluate","Calls","Track record","Method"],KEY="strycap_v3";
+const IC=["M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z","M12 3l9 5-9 5-9-5zM3 13l9 5 9-5","M5 8h14M15 4l4 4-4 4M19 16H5M9 12l-4 4 4 4","M4 6h16M4 12h10M4 18h6M16 16l2 2 4-4","M12 3a9 9 0 109 9M12 3v9h9","M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"];
+let D={deals:[],calls:[],sample:false},Q="",rng="ALL",ft="ALL",last=null,adj=0,formOpen=false;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function f(n,d){return Number(n).toFixed(d)}
+function money(m){return m>=1000?"$"+f(m/1000,2)+"B":"$"+f(m,0)+"M"}
+function num(i){let v=$(i).value;return v===""?null:Number(v)}
+function say(t){let e=$("msg");if(e)e.textContent=t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function load(){try{let s=localStorage.getItem(KEY)||localStorage.getItem("strycap_v2");if(s){let j=JSON.parse(s);if(Array.isArray(j.deals)&&Array.isArray(j.calls)){D=j;return}}}catch(e){}sample()}
+function pct(a,p){let b=a.slice().sort(function(x,y){return x-y}),k=(b.length-1)*p,lo=Math.floor(k),hi=Math.ceil(k);return b[lo]+(b[hi]-b[lo])*(k-lo)}
+function sample(){let seed=7,L=["NFL","NBA","MLB","NHL","EPL"],T=["SALE","STAKE","MEDIA"],i;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ D={deals:[],calls:[],sample:true};let t=Date.now()-200*86400000;
+ for(i=0;i<22;i++){let m=7+r()*4+i*0.08,rv=300+r()*300,st=i%3==1?25:100,ok=r()>0.1;D.deals.push({team:"Sample asset "+("0"+(i+1)).slice(-2),league:L[i%5],deal_type:T[i%3],announced:new Date(t+i*8.5*86400000).toISOString().slice(0,10),stake_pct:st,price_m:m*rv*st/100,values_agree:ok?1:0,implied_value_m:m*rv,revenue_m:rv,value_rev:m})}
+ for(i=0;i<26;i++){let p=900+r()*600,a=p*(1+(r()-0.5)*0.22),b=a*(1+(r()-0.5)*0.34),op=i>=24;D.calls.push({logged_at:new Date(t+(i*7+3)*86400000).toISOString(),subject:"Sample call "+(i+1),league:L[i%5],predicted_m:p,low_m:p*0.92,high_m:p*1.08,baseline_m:b,method:"comps",actual_m:op?null:a,err_pct:op?null:(p-a)/a*100,base_err_pct:op?null:(b-a)/a*100,in_range:op?null:((a>=p*0.92&&a<=p*1.08)?1:0)})}
+ save()}
+function S(){let s={ver:[],unv:[],mult:[],res:[],open:0,hit:0,e:0,be:0,bn:0,beat:0,lg:{}},i,d,c;
+ for(i=0;i<D.deals.length;i++){d=D.deals[i];if(!s.lg[d.league])s.lg[d.league]={v:0,u:0};
+  if(d.values_agree==1){s.ver.push(d);s.lg[d.league].v++;if(d.value_rev!=null)s.mult.push(d.value_rev)}else{s.unv.push(d);s.lg[d.league].u++}}
+ for(i=0;i<D.calls.length;i++){c=D.calls[i];if(c.actual_m==null){s.open++;continue}
+  s.res.push(c);s.hit+=c.in_range;s.e+=Math.abs(c.err_pct);
+  if(c.base_err_pct!=null){s.bn++;s.be+=Math.abs(c.base_err_pct);if(Math.abs(c.err_pct)<Math.abs(c.base_err_pct))s.beat++}}
+ s.med=s.mult.length?pct(s.mult,0.5):0;return s}
+function route(){let h=location.hash.slice(1);return R.indexOf(h)<0?"overview":h}
+function head(k,t,sub,right){return '<div class="hd"><div><div class="lb"><i class="dot"></i>'+k+"</div><h1>"+t+'</h1><p class="sub">'+sub+"</p></div>"+(right||"")+"</div>"}
+function kpi(a){let h='<div class="kpi">',i;for(i=0;i<a.length;i++)h+='<div><span class="lb">'+a[i][0]+"</span><b>"+a[i][1]+"</b><span>"+a[i][2]+"</span></div>";return h+"</div>"}
+function pnh(t,sub,right){return '<div class="ph"><div><span class="lb">'+t+"</span>"+(sub?"<p>"+sub+"</p>":"")+"</div>"+(right||"")+"</div>"}
+function chip(t,c){return '<span class="ch '+(c||"")+'">'+t+"</span>"}
+function dealRows(a,del){let h="",i;for(i=0;i<a.length;i++){let d=a[i];
+ h+="<tr><td>"+esc(d.team)+chip(esc(d.deal_type||"DEAL"),"wh")+"<small>"+esc(d.league)+" &middot; "+esc(d.announced)+'</small></td><td class="n">'+f(d.stake_pct,0)+'%</td><td class="n">'+(d.value_rev!=null?f(d.value_rev,1)+"x":"--")+'</td><td class="n">'+money(d.price_m)+"</td><td>"+(d.values_agree==1?chip("CORROBORATED","wh"):chip("UNCORROBORATED","rd"))+"</td>"+(del?'<td class="n"><button class="btn" onclick="delDeal('+d.id+')" aria-label="Remove deal">Remove</button></td>':"")+"</tr>"}
+ return h}
+function callRows(a,act){let h="",i;for(i=0;i<a.length;i++){let c=a[i],ix=c.id,st=c.actual_m==null?chip("OPEN"):(c.in_range==1?chip("IN RANGE","wh"):chip("MISSED","rd"));
+ h+="<tr><td>"+esc(c.subject)+chip("LOCKED")+"<small>"+esc(c.league)+" &middot; "+esc(String(c.logged_at).slice(0,10))+'</small></td><td class="n">'+money(c.predicted_m)+"<small>"+money(c.low_m)+" to "+money(c.high_m)+'</small></td><td class="n">'+(c.actual_m!=null?money(c.actual_m)+"<small class=\""+(c.in_range==1?"":"neg")+"\">"+(c.err_pct>=0?"+":"")+f(c.err_pct,1)+"%</small>":"--")+"</td><td>"+st+'</td><td class="n dm">'+esc(c.hash?c.hash.slice(0,10):"none")+"</td>"+
+ (act?'<td class="n">'+(c.actual_m==null?'<span class="row" style="justify-content:flex-end;flex-wrap:nowrap"><input id="ra'+ix+'" type="number" min="0" step="any" placeholder="Actual $M" aria-label="Actual in millions" style="width:120px"><button class="btn" onclick="resolve('+ix+')">Resolve</button></span>':"")+"</td>":"")+"</tr>"}
+ return h}
+function perfChart(s){
+ const now=Date.now(),days={"1M":30,"3M":91,"6M":183,"1Y":365};
+ const cut=rng==="ALL"?-Infinity:rng==="YTD"?new Date(new Date().getFullYear(),0,1).getTime():now-(days[rng]||365)*86400000;
+ const dv=s.ver.filter(d=>Number.isFinite(d.value_rev)&&d.value_rev>0&&Number.isFinite(Date.parse(d.announced))&&Date.parse(d.announced)>=cut&&Date.parse(d.announced)<=now)
+  .sort((a,b)=>Date.parse(a.announced)-Date.parse(b.announced));
+ if(!dv.length)return '<div class="pb dm" style="padding:54px 20px">No corroborated deals with revenue in this range. Choose ALL to see the full history.</div>';
+ let values=dv.map(d=>d.value_rev),lo=Math.min(...values),hi=Math.max(...values);
+ if(s.med){lo=Math.min(lo,s.med);hi=Math.max(hi,s.med)}
+ let pd=(hi-lo)*.15||Math.max(.2,hi*.1);lo=Math.max(0,lo-pd);hi+=pd;
+ let W=760,H=300,L=54,Rr=24,T=24,B=40,first=Date.parse(dv[0].announced),lastDate=Date.parse(dv[dv.length-1].announced),span=lastDate-first;
+ function X(t){return span?L+(W-L-Rr)*(t-first)/span:(L+W-Rr)/2}
+ function Y(q){return T+(H-T-B)*(1-(q-lo)/(hi-lo))}
+ function fmtDate(t){return new Date(t).toISOString().slice(0,10)}
+ let grid="",dots="",labels="";
+ for(let i=0;i<5;i++){let q=lo+(hi-lo)*i/4;grid+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(q)+'" y2="'+Y(q)+'" stroke="#242424" stroke-dasharray="2 4"/><text x="'+(L-8)+'" y="'+(Y(q)+4)+'" fill="#a8a8a8" font-size="12" text-anchor="end" font-family="JetBrains Mono">'+f(q,1)+'x</text>'}
+ for(let d of dv){let x=X(Date.parse(d.announced)),y=Y(d.value_rev);
+  dots+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#f2f2f2" stroke="#0e0e0e" stroke-width="1.5"><title>'+esc(d.team+" | "+d.league+" | "+d.announced+" | "+f(d.value_rev,2)+"x")+'</title></circle>'}
+ let times=span?[first,first+span/2,lastDate]:[first];
+ for(let i=0;i<times.length;i++){let anchor=times.length===1?"middle":i===0?"start":i===times.length-1?"end":"middle";labels+='<text x="'+X(times[i])+'" y="'+(H-12)+'" text-anchor="'+anchor+'">'+fmtDate(times[i])+'</text>'}
+ return '<div class="pb"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="dm">'+dv.length+' historical observation'+(dv.length===1?"":"s")+'</span><span class="m dm">'+(s.med?f(s.med,2)+"x all-history median":"")+'</span></div><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Corroborated transaction equity-to-revenue multiples by announcement date">'+grid+
+ (s.med?'<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(s.med)+'" y2="'+Y(s.med)+'" stroke="#ff2a2a" stroke-dasharray="5 4"/>':"")+dots+
+ '<g fill="#a8a8a8" font-size="11" font-family="JetBrains Mono">'+labels+'</g></svg></div>';
+}
+function leagueBars(s){let k,mx=1,h="";for(k in s.lg){mx=Math.max(mx,s.lg[k].v,s.lg[k].u)}
+ for(k in s.lg)h+='<div class="lg"><span>'+esc(k)+'</span><div class="tk"><u><span style="width:'+s.lg[k].u/mx*100+'%"></span></u><i></i><div><span style="width:'+s.lg[k].v/mx*100+'%"></span></div></div><span class="m dm" style="width:56px;text-align:right">'+s.lg[k].v+"/"+s.lg[k].u+"</span></div>";
+ return '<div class="pb">'+(h||'<span class="dm">No deals yet</span>')+'<div class="lb" style="margin-top:12px">White = corroborated &middot; Red = uncorroborated</div></div>'}
+function monthBars(){let m={},i,c,k,keys=[];for(i=0;i<D.calls.length;i++){c=D.calls[i];k=String(c.logged_at).slice(0,7);if(!m[k]){m[k]={h:0,x:0,o:0};keys.push(k)}if(c.actual_m==null)m[k].o++;else if(c.in_range==1)m[k].h++;else m[k].x++}
+ keys.sort();keys=keys.slice(-12);if(!keys.length)return '<div class="pb dm" style="padding:50px 20px">No calls yet.</div>';
+ let mx=1;for(i=0;i<keys.length;i++)mx=Math.max(mx,m[keys[i]].h+m[keys[i]].x+m[keys[i]].o);
+ let W=760,H=260,L=34,B=26,T=10,bw=(W-L)/keys.length,h="";
+ for(i=0;i<keys.length;i++){let e=m[keys[i]],x=L+i*bw+bw*0.2,w=bw*0.6,y=H-B,sc=(H-B-T)/mx,parts=[[e.h,"#f2f2f2"],[e.x,"#6a6a6a"],[e.o,"#2a2a2a"]],j;
+  for(j=0;j<3;j++){let hh=parts[j][0]*sc;if(hh>0){y-=hh;h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="'+parts[j][1]+'"/>'}}
+  h+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" fill="#6a6a6a" font-size="11" text-anchor="middle" font-family="JetBrains Mono">'+keys[i].slice(5)+"</text>"}
+ return '<div class="pb"><svg viewBox="0 0 '+W+" "+H+'" style="width:100%;height:auto" role="img" aria-label="Calls per month">'+h+'<line x1="'+L+'" x2="'+W+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#1c1c1c"/></svg></div>'}
+function vOverview(){let s=S(),dl=D.deals.slice().sort(function(a,b){return a.announced<b.announced?1:-1}).slice(0,6),cl=D.calls.slice().reverse().slice(0,6);
+ let seg='<div class="seg" role="group" aria-label="Range">',r=["1M","3M","6M","YTD","1Y","ALL"],i;for(i=0;i<r.length;i++)seg+='<button class="btn'+(rng==r[i]?" on":"")+'" onclick="setRng(\''+r[i]+'\')">'+r[i]+"</button>";seg+="</div>";
+ return head("STRYCAP &middot; DEAL INTELLIGENCE","Deal overview","As of "+new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+" &middot; corroborated deals, comps baseline, locked calls",'<div class="pill"><i class="dot"></i>CORROBORATED '+s.ver.length+' &nbsp;|&nbsp; UNCORROBORATED '+s.unv.length+"</div>")+
+ kpi([["Corroborated deals",s.ver.length,"of "+D.deals.length+" logged"],["Baseline multiple",s.med?f(s.med,1)+"x":"--","median value / revenue"],["Calls locked",D.calls.length,s.open+" open"],["In range",s.res.length?f(s.hit/s.res.length*100,0)+"%":"--","~50% expected"],["Average error",s.res.length?f(s.e/s.res.length,1)+"%":"--",s.bn?"baseline "+f(s.be/s.bn,1)+"%":"no baseline yet"]])+
+ '<div class="two"><div class="pn">'+pnh("Deal multiples","Equity / revenue per corroborated deal, dashed line = all-history median",seg)+perfChart(s)+'<div class="pb dm" style="padding-top:0;font-size:12px">Corroborated means reported prices agree within 2%; it does not establish official disclosure or independent verification.</div>'+'</div><div class="pn">'+pnh("League coverage","Corroborated vs uncorroborated deals")+leagueBars(s)+"</div></div>"+
+ '<div class="two" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><div class="pn">'+pnh("Recent deals","Newest first")+'<div class="w"><table><thead><tr><th>Deal</th><th class="r">Stake</th><th class="r">Value/Rev</th><th class="r">Price</th><th>Status</th></tr></thead><tbody>'+(dealRows(dl,false)||'<tr><td class="dm" colspan="5">No deals yet</td></tr>')+"</tbody></table></div></div>"+
+ '<div class="pn">'+pnh("Latest calls","Locked and hash-chained")+'<div class="w"><table><tbody>'+(function(){let h="",k;for(k=0;k<cl.length;k++){let c=cl[k];h+="<tr><td>"+esc(c.subject)+"<small>"+esc(c.league)+" &middot; "+esc(String(c.logged_at).slice(0,10))+'</small></td><td class="n">'+money(c.predicted_m)+"<small>"+(c.actual_m==null?"OPEN":(c.in_range==1?"IN RANGE":"MISSED"))+"</small></td></tr>"}return h||'<tr><td class="dm">No calls yet</td></tr>'})()+"</tbody></table></div></div></div>"}
+function vDeals(){let s=S(),k,ch='<div class="row">',ls=["ALL"],i;for(k in s.lg)ls.push(k);ls.push("UNCORROBORATED");
+ for(i=0;i<ls.length;i++)ch+='<button class="btn'+(ft==ls[i]?" on":"")+'" onclick="setFt(\''+ls[i]+'\')">'+ls[i]+"</button>";ch+="</div>";
+ let a=[];for(i=0;i<D.deals.length;i++){let d=D.deals[i],t=(d.team+" "+d.league).toLowerCase();
+  if(Q&&t.indexOf(Q.toLowerCase())<0)continue;if(ft=="UNCORROBORATED"){if(d.values_agree==1)continue}else if(ft!="ALL"&&d.league!=ft)continue;a.push(d)}
+ a.sort(function(x,y){return x.announced<y.announced?1:-1});
+ let form='<div class="pn" id="fm" style="margin-bottom:16px"'+(formOpen?"":" hidden")+'>'+pnh("Add a corroborated deal","Enter reported prices from two sources. Within 2% counts toward the baseline; agreement is not official verification.")+'<div class="pb"><div class="f"><label class="s2"><span class="lb">Team or asset</span><input id="d-team"></label><label><span class="lb">Sport</span><select id="d-sport"><option value="football">Football<option value="motorsport">Motorsport<option value="tennis">Tennis</select></label><label><span class="lb">League</span><input id="d-league" list="lgl" placeholder="EPL, LALIGA, F1..."></label><label><span class="lb">Type</span><select id="d-type"><option>SALE<option>STAKE<option>MEDIA<option>SPONSOR</select></label><label><span class="lb">Announced</span><input id="d-date" type="date"></label><label><span class="lb">Stake %</span><input id="d-stake" type="number" value="100" step="any"></label><label><span class="lb">Price, source 1 ($M)</span><input id="d-p1" type="number" step="any"></label><label><span class="lb">Price, source 2 ($M)</span><input id="d-p2" type="number" step="any"></label><label><span class="lb">Team revenue ($M)</span><input id="d-rev" type="number" step="any"></label><label class="s2"><span class="lb">Source names</span><input id="d-src"></label><div class="s2" style="justify-content:flex-end;flex-direction:row;align-items:flex-end"><button class="btn pri" onclick="addDeal()">Add deal</button></div></div><datalist id="lgl"><option>EPL<option>LALIGA<option>F1<option>ATP<option>WTA</datalist><div class="msg" id="msg" role="status"></div></div></div>';
+ return head("BOOK","Deals","Every logged deal. Only corroborated deals feed the baseline.",'<button class="btn pri" onclick="toggleForm()">+ Add deal</button>')+
+ kpi([["Corroborated",s.ver.length,"count toward baseline"],["Uncorroborated",s.unv.length,"missing or differing prices"],["Median multiple",s.med?f(s.med,1)+"x":"--","value / revenue"],["Leagues",Object.keys(s.lg).length,"covered"],["Logged",D.deals.length,"total"]])+form+
+ '<div class="pn">'+'<div class="ph">'+ch+"</div>"+'<div class="w"><table><thead><tr><th>Deal</th><th class="r">Stake</th><th class="r">Value/Rev</th><th class="r">Price</th><th>Status</th><th></th></tr></thead><tbody>'+(dealRows(a,true)||'<tr><td class="dm" colspan="6">No deals match.</td></tr>')+"</tbody></table></div></div>"}
+function vEval(){return head("VALUATION","Evaluate","Price a team from corroborated comps, test a price, then lock the call before the result is known.")+
+ '<div class="two" style="margin-top:24px"><div class="pn">'+pnh("Inputs","League, revenue and an optional price to test")+'<div class="pb"><div class="f" style="grid-template-columns:1fr 1fr"><label><span class="lb">League</span><input id="e-league" list="lgl"></label><label><span class="lb">Revenue ($M)</span><input id="e-rev" type="number" step="any"></label><label><span class="lb">Stake %</span><input id="e-stake" type="number" value="100" step="any"></label><label><span class="lb">Price to test, optional ($M)</span><input id="e-price" type="number" step="any"></label><label class="s4"><span class="lb">Your view: <span id="adjv">0</span>% vs league median</span><input id="e-adj" type="range" min="-25" max="25" value="0" oninput="$(\'adjv\').textContent=this.value"></label><div class="s4"><button class="btn pri" id="e-run" onclick="window.runStrycapValuation()">Evaluate</button></div></div><datalist id="lgl"><option>EPL<option>LALIGA<option>F1<option>ATP<option>WTA</datalist></div></div>'+
+ '<div class="pn">'+pnh("Result","Estimated value of the stake")+'<div class="pb" id="eout" aria-live="polite"><span class="dm">Run Evaluate to see the estimate.</span></div><div class="pb" style="border-top:1px solid var(--ln)"><label><span class="lb">Name this call, then lock it</span><input id="e-subj" placeholder="e.g. Team X sale price" style="margin:8px 0 10px"></label><button class="btn" onclick="lock()">Lock call</button><div class="msg" id="msg" role="status"></div></div></div></div>'}
+function vCalls(){let s=S();return head("BLOTTER","Calls","Every locked prediction. Resolve it when the real number is known.")+
+ kpi([["Locked",D.calls.length,"all time"],["Open",s.open,"awaiting result"],["Resolved",s.res.length,"scored"],["In range",s.res.length?f(s.hit/s.res.length*100,0)+"%":"--","of resolved"],["Beat baseline",s.bn?s.beat+" / "+s.bn:"--","resolved calls"]])+
+ '<div class="pn">'+pnh("Call blotter","Newest first")+'<div class="w"><table><thead><tr><th>Call</th><th class="r">Estimate</th><th class="r">Actual</th><th>Status</th><th class="r">Fingerprint</th><th></th></tr></thead><tbody>'+(callRows(D.calls.slice().reverse(),ROLE=="admin")||'<tr><td class="dm" colspan="6">No calls yet.</td></tr>')+'</tbody></table></div><div class="pb"><div class="msg" id="msg" role="status"></div></div></div>'}
+function vRecord(){let s=S(),n=s.res.length;
+ function bar(t,v){return '<div class="lg"><span>'+t+'</span><div class="tk" style="grid-template-columns:1fr"><div><span style="width:'+(n?v/n*100:0)+'%"></span></div></div><span class="m dm" style="width:80px;text-align:right">'+v+"</span></div>"}
+ return head("ACCURACY","Track record","Every resolved call, scored against a naive league baseline.")+
+ kpi([["Calls resolved",n,s.open+" still open"],["In range",n?f(s.hit/n*100,0)+"%":"--","~50% expected"],["Average error",n?f(s.e/n,1)+"%":"--","model"],["Baseline error",s.bn?f(s.be/s.bn,1)+"%":"--","league median"],["Beat baseline",s.bn?s.beat+" / "+s.bn:"--","resolved calls"]])+
+ '<div class="two"><div class="pn">'+pnh("Monthly calls","Stacked: in range, missed, open")+monthBars()+'</div><div class="pn">'+pnh("Result mix","All resolved calls")+'<div class="pb">'+bar("In range",s.hit)+bar("Missed",n-s.hit)+bar("Open",s.open)+"</div></div></div>"+
+ '<div class="pn">'+pnh("Public ledger","Anyone can verify this chain")+'<div class="pb dm">Each call stores its canonical text and SHA-256 fingerprint, sealed by the server. This page recomputes every fingerprint in your browser. A changed or deleted call breaks the chain.</div></div>'}
+function vMethod(){return head("RESEARCH","Method","How an estimate is made and what it leaves out.")+'<div class="pn" style="margin-top:24px"><div class="pb" style="line-height:1.7;color:var(--md);max-width:760px"><p>Corroborated deals (two reported prices agreeing within 2%) with revenue give equity value/revenue multiples. Agreement does not establish independent sourcing, official disclosure, or accuracy; reported estimates and staged investments need additional review. The league median and 25th to 75th percentile, applied to the revenue you enter plus any premium or discount you choose, give the estimate and range. With fewer than 3 corroborated deals in a league the tool borrows from all leagues and says so.</p><p>Calls are timestamped and each fingerprint covers the previous one, so changing or deleting an old call breaks the chain. Revenue multiples ignore debt, stadium ownership, earnouts and league rules, and thin data means wide error.</p><p>The research workspace adds manually sourced profiles, scenario valuations, historical transaction-multiple series, portfolio construction and simulated risk. These tools are hypothetical and browser-local; they do not alter the Supabase ledger or constitute a live market feed. DCF and EBITDA models produce enterprise value before the net debt adjustment. The historical replay uses only older dated, corroborated equity transactions and is distinct from the prospective call ledger.</p></div></div>'}
+function setRng(r){rng=r;render()}function setFt(x){ft=x;render()}function toggleForm(){formOpen=!formOpen;render()}
+function sampleGuard(){if(D.sample){D={deals:[],calls:[],sample:false};return true}return false}
+function addDeal(){let team=$("d-team").value.trim(),lg=$("d-league").value.trim(),st=num("d-stake"),p1=num("d-p1"),p2=num("d-p2"),rev=num("d-rev");
+ if(!team||!lg||!st||!p1){say("Fill team, league, stake and the source 1 price.");return}
+ sampleGuard();let agree=(p2&&Math.abs(p1-p2)/p1<=0.02)?1:0,iv=p1/(st/100);
+ D.deals.push({team:team,league:lg,deal_type:$("d-type").value,announced:$("d-date").value||new Date().toISOString().slice(0,10),stake_pct:st,price_m:p1,price_m_source2:p2,values_agree:agree,implied_value_m:iv,revenue_m:rev,value_rev:rev?iv/rev:null,source_1:$("d-src").value.trim()});
+ save();formOpen=true;render();say(agree?"Saved as corroborated (two reported prices agree within 2%).":"Saved as UNCORROBORATED: both prices must be entered and within 2%.")}
+function delDeal(i){D.deals.splice(i,1);save();render()}
+function pool(lg){let a=[],b=[],i,d;for(i=0;i<D.deals.length;i++){d=D.deals[i];if(d.values_agree==1&&d.value_rev!=null){b.push(d.value_rev);if(String(d.league).toLowerCase()==lg.toLowerCase())a.push(d.value_rev)}}
+ return a.length>=3?{m:a,scope:lg,fb:false}:{m:b,scope:"all leagues",fb:true}}
+function evaluateLocalLegacy(){let lg=$("e-league").value.trim(),rev=num("e-rev"),st=num("e-stake")||100,pr=num("e-price"),ad=Number($("e-adj").value)/100,o=$("eout");
+ if(!lg||!rev){o.textContent="Enter a league and revenue first.";last=null;return}
+ let p=pool(lg);if(p.m.length<3){o.textContent="Need at least 3 corroborated deals with revenue. You have "+p.m.length+".";last=null;return}
+ let m=pct(p.m,0.5)*(1+ad),lo=pct(p.m,0.25)*(1+ad),hi=pct(p.m,0.75)*(1+ad),k=st/100,conf=p.m.length>=8?"High":(p.m.length>=4?"Medium":"Low");if(p.fb)conf="Low (borrowed from all leagues)";
+ last={league:lg,pred:m*rev*k,low:lo*rev*k,high:hi*rev*k,base:pct(p.m,0.5)*rev*k};
+ let h='<div class="lb">Estimated value of the stake</div><div class="big">'+money(last.pred)+"</div><div>Likely range "+money(last.low)+" to "+money(last.high)+' <span class="dm">('+f(lo,1)+"x to "+f(hi,1)+"x revenue)</span></div><p class=\"dm\" style=\"font-size:13px\">Based on "+p.m.length+" corroborated deals ("+esc(p.scope)+"). Confidence: "+conf+". Plain league median: "+money(last.base)+".</p>";
+ if(pr){let v=pr<last.low?chip("BELOW RANGE: looks cheap","wh"):(pr>last.high?chip("ABOVE RANGE: looks expensive","rd"):chip("WITHIN RANGE","wh"));h+="<p>Price tested: "+f(pr/k/rev,1)+"x revenue, "+f((pr/last.pred-1)*100,1)+"% vs estimate "+v+"</p>"}
+ let wn="";if(p.m.length<8)wn+="<li>Thin data: fewer than 8 corroborated deals.</li>";if((hi-lo)/m>0.4)wn+="<li>Comps are widely spread, so treat the range as wide.</li>";wn+="<li>Revenue multiples ignore debt, stadium ownership, earnouts and league rules.</li>";
+ o.innerHTML=h+'<ul class="dm" style="font-size:12.5px;padding-left:18px">'+wn+"</ul>"}
+async function sha(t){let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)),a=new Uint8Array(b),h="",i;for(i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return h}
+function canon(c){return [c.prev,c.logged_at,c.subject,c.league,c.predicted_m,c.low_m,c.high_m,c.baseline_m].join("|")}
+async function lock(){if(!last){say("Run Evaluate first.");return}let s=$("e-subj").value.trim();if(!s){say("Give the call a name first.");return}
+ sampleGuard();let lc=D.calls.length?D.calls[D.calls.length-1]:null,c={prev:lc&&lc.hash?lc.hash:"GENESIS",logged_at:new Date().toISOString(),subject:s,league:last.league,predicted_m:last.pred,low_m:last.low,high_m:last.high,baseline_m:last.base,method:"comps",actual_m:null,resolved_at:null,err_pct:null,base_err_pct:null,in_range:null};
+ c.hash=await sha(canon(c));D.calls.push(c);save();last=null;location.hash="calls";render();say("Locked. Fingerprint "+c.hash.slice(0,12)+". Publish it to prove the date.")}
+function resolve(i){let v=Number($("ra"+i).value),c=D.calls[i];if(!v||v<=0){say("Enter the actual number in $M.");return}
+ c.actual_m=v;c.resolved_at=new Date().toISOString();c.err_pct=(c.predicted_m-v)/v*100;c.base_err_pct=c.baseline_m!=null?(c.baseline_m-v)/v*100:null;c.in_range=(v>=c.low_m&&v<=c.high_m)?1:0;save();render();say("Resolved. Error "+f(c.err_pct,1)+"%.")}
+async function verify(){let cs=D.calls,i,bad=0,n=0,c,ok;
+ for(i=0;i<cs.length;i++){c=cs[i];if(!c.hash)continue;n++;ok=(await sha(canon(c)))===c.hash;if(ok&&i>0&&cs[i-1].hash&&c.prev!==cs[i-1].hash)ok=false;if(!ok&&!bad)bad=i+1}
+ let t=!cs.length?"NO CALLS":(bad?"CHAIN BROKEN @ "+bad:(n?"CHAIN OK":"UNHASHED"));$("cs").innerHTML="&#9679; "+(n?t.split(" ")[0]+" "+(bad?"BROKEN":"OK"):"--");$("pl").innerHTML="&#9679; "+t+(n&&!bad?" &middot; "+n:"")}
+function render(){let r=route(),i,h="";
+ for(i=0;i<R.length;i++){if(i==5)h+='<div class="lb nl">Research</div>';h+='<a href="#'+R[i]+'"'+(R[i]==r?' class="on" aria-current="page"':"")+'><svg viewBox="0 0 24 24"><path d="'+IC[i]+'"/></svg>'+NM[i]+"</a>"}
+ $("nav").innerHTML=h;$("cr").textContent=NM[R.indexOf(r)]||"Sign in";$("ban").hidden=!ERR;if(ERR)$("ban").firstElementChild.textContent=ERR;$("clr").hidden=true;
+ let v=({overview:gate(vOverview,1),deals:gate(vDeals,1),evaluate:gate(vEval,0),calls:vCalls,record:vRecord,method:vMethod,login:vLogin})[r]();
+ $("pg").innerHTML=v+'<div class="foot">STRYCAP &middot; DEAL INTELLIGENCE &middot; '+D.deals.length+" DEALS &middot; "+D.calls.length+' CALLS<br>For information and education only. Not investment, legal or tax advice and not an offer or recommendation. Estimates are model outputs from limited public data and can be wrong. Past accuracy does not predict future accuracy.</div>';
+ verify();after()}
+$("q").oninput=function(){Q=this.value;if(route()!="deals")location.hash="deals";else render()};
+$("clr").onclick=function(){D={deals:[],calls:[],sample:false};save();render()};
+window.addEventListener("hashchange",render);
+function tick(){let o={timeZone:"America/New_York"},n=new Date();$("ck").textContent=n.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour12:false,hour:"2-digit",minute:"2-digit"})+" ET";$("cd").textContent=n.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric"}).toUpperCase()}
+const SB=supabase.createClient("https://vvexocquqlqdoyztgxex.supabase.co","sb_publishable_l0kh2cdp-k7IrI3O8Jjk2A_JEsgj-K6");
+function N(x){return x==null?null:Number(x)}
+function save(){}
+function route(){let h=location.hash.slice(1);if(h=="login")return h;if(R.indexOf(h)<0)return ROLE=="admin"?"overview":"record";return h}
+function gate(fn,adminOnly){return function(){if(ROLE=="admin"||(!adminOnly&&ROLE=="member"))return fn();
+ return head(adminOnly?"ADMIN ONLY":"MEMBERS ONLY",NM[R.indexOf(route())],SES?"Your account does not have access to this page.":"Sign in to use this page. The Calls ledger and Track record are public.")+'<div class="pn" style="margin-top:24px"><div class="pb"><a class="btn pri" href="#login" style="text-decoration:none;display:inline-block">Sign in</a></div></div>'}}
+function vLogin(){return head("ACCOUNT","Sign in","Admins and members sign in here. The Calls ledger and Track record are public.")+'<div class="pn" style="margin-top:24px;max-width:460px">'+(SES?pnh("Signed in",esc(SES.user.email)+" &middot; "+esc(ROLE||"no role"))+'<div class="pb"><button class="btn" onclick="signOut()">Sign out</button></div>':pnh("Email and password")+'<div class="pb"><label><span class="lb">Email</span><input id="li-e" type="email" autocomplete="username" style="margin:8px 0 14px"></label><label><span class="lb">Password</span><input id="li-p" type="password" autocomplete="current-password" style="margin:8px 0 14px"></label><button class="btn pri" onclick="signIn()">Sign in</button><div class="msg" id="msg" role="status"></div></div>')+"</div>"}
+async function signIn(){let r=await SB.auth.signInWithPassword({email:$("li-e").value.trim(),password:$("li-p").value});if(r.error){say(r.error.message);return}await load();location.hash=ROLE=="admin"?"overview":"record"}
+async function signOut(){await SB.auth.signOut();await load();location.hash="record"}
+function after(){let u=document.querySelector(".user");
+ u.innerHTML=SES?'<div class="av">'+esc(SES.user.email.slice(0,2).toUpperCase())+'</div><div><b>'+esc(SES.user.email.split("@")[0])+'</b><span class="lb" style="font-size:9.5px">'+esc((ROLE||"no role").toUpperCase())+' &middot; <a href="#login" style="color:inherit">Account</a></span></div>':'<div class="av">?</div><div><b>Guest</b><span class="lb" style="font-size:9.5px"><a href="#login" style="color:inherit">Sign in</a></span></div>'}
+async function load(){ERR="";
+ try{let r=await SB.auth.getSession();SES=r.data.session;ROLE=null;
+  if(SES){let p=await SB.from("profiles").select("role").eq("user_id",SES.user.id).maybeSingle();ROLE=p.data?p.data.role:null}
+  let c=await SB.from("calls").select("*").order("seq");if(c.error)throw c.error;
+  let calls=(c.data||[]).map(function(x){return {id:x.id,seq:x.seq,prev_hash:x.prev_hash,hash:x.hash,canon:x.canon,logged_at:x.logged_at,subject:x.subject,league:x.league,predicted_m:N(x.predicted_m),low_m:N(x.low_m),high_m:N(x.high_m),baseline_m:N(x.baseline_m),method:x.method,actual_m:N(x.actual_m),resolved_at:x.resolved_at,err_pct:N(x.err_pct),base_err_pct:N(x.base_err_pct),in_range:x.in_range==null?null:(x.in_range?1:0)}});
+  let deals=[];
+  if(ROLE=="admin"){let d=await SB.from("deals").select("*").order("announced",{ascending:false});if(d.error)throw d.error;
+   deals=(d.data||[]).map(function(x){return {id:x.id,sport:x.sport,league:x.league,team:x.team,deal_type:x.deal_type,announced:x.announced,stake_pct:N(x.stake_pct),price_m:N(x.price_m),price_m_source2:N(x.price_m_2),values_agree:x.verified?1:0,implied_value_m:N(x.implied_value_m),revenue_m:N(x.revenue_m),value_rev:N(x.value_rev)}})}
+  D={deals:deals,calls:calls,sample:false}}
+ catch(e){ERR="Could not load data: "+(e.message||e)}
+ render()}
+async function addDeal(){let team=$("d-team").value.trim(),lg=$("d-league").value.trim(),st=num("d-stake"),p1=num("d-p1"),p2=num("d-p2");
+ if(!team||!lg||!st||!p1){say("Fill team, league, stake and the source 1 price.");return}
+ let r=await SB.from("deals").insert({sport:$("d-sport").value,league:lg,team:team,deal_type:$("d-type").value,announced:$("d-date").value||new Date().toISOString().slice(0,10),stake_pct:st,price_m:p1,price_m_2:p2,revenue_m:num("d-rev"),source_1:$("d-src").value.trim()});
+ if(r.error){say(r.error.message);return}
+ formOpen=true;await load();say((p2&&Math.abs(p1-p2)/p1<=0.02)?"Saved as corroborated (two reported prices agree within 2%).":"Saved as UNCORROBORATED: both prices must be entered and within 2%.")}
+async function delDeal(id){let r=await SB.from("deals").delete().eq("id",id);if(r.error){say(r.error.message);return}await load()}
+async function runStrycapValuation(){let lg=$("e-league").value.trim(),rev=num("e-rev"),st=num("e-stake"),pr=num("e-price"),ad=Number($("e-adj").value),o=$("eout"),btn=$("e-run");
+ last=null;
+ if(!lg||!Number.isFinite(rev)||rev<=0){o.textContent="Enter a league and a positive revenue first.";return}
+ if(!Number.isFinite(st)||st<=0||st>100){o.textContent="Enter a stake between 0 and 100 percent (greater than zero).";return}
+ if(pr!==null&&(!Number.isFinite(pr)||pr<=0)){o.textContent="Enter a positive price to test, or leave it blank.";return}
+ if(!Number.isFinite(ad)||ad < -25||ad > 25){o.textContent="Invalid premium or discount.";return}
+ btn.disabled=true;
+ o.textContent="Working...";
+ try{
+ let r=await SB.rpc("evaluate",{p_league:lg,p_revenue:rev,p_stake:st,p_adj:ad});
+ if(r.error)throw new Error(r.error.message||"The valuation request failed.");
+ let e=r.data;
+ if(!e||typeof e!=="object"||Array.isArray(e))throw new Error("The server returned no usable valuation.");
+ if(e.error){o.textContent=String(e.error).replace(/\bverified deals\b/gi,"corroborated deals")+(e.n==null?"":" (you have "+e.n+")");return}
+ if(["value","low","high","mult_lo","mult_hi","base","n"].some(function(key){return e[key]==null||!Number.isFinite(Number(e[key]))})||Number(e.value)<=0)throw new Error("The server returned an incomplete valuation.");
+ last={league:lg,rev:rev,st:st,ad:ad};let k=st/100;
+ let h='<div class="lb">Estimated value of the stake</div><div class="big">'+money(e.value)+"</div><div>Likely range "+money(e.low)+" to "+money(e.high)+' <span class="dm">('+f(e.mult_lo,1)+"x to "+f(e.mult_hi,1)+"x revenue)</span></div><p class=\"dm\" style=\"font-size:13px\">Based on "+e.n+" corroborated deals ("+esc(e.scope)+"). Confidence: "+esc(e.confidence)+". Plain league median: "+money(e.base)+".</p>";
+ if(pr){let v=pr<e.low?chip("BELOW RANGE: looks cheap","wh"):(pr>e.high?chip("ABOVE RANGE: looks expensive","rd"):chip("WITHIN RANGE","wh"));h+="<p>Price tested: "+f(pr/k/rev,1)+"x revenue, "+f((pr/e.value-1)*100,1)+"% vs estimate "+v+"</p>"}
+ let wn="";if(e.n<8)wn+="<li>Thin data: fewer than 8 corroborated deals.</li>";if((e.high-e.low)/e.value>0.4)wn+="<li>Comps are widely spread, so treat the range as wide.</li>";wn+="<li>Revenue multiples ignore debt, stadium ownership, earnouts and league rules.</li>";
+ o.innerHTML=h+'<ul class="dm" style="font-size:12.5px;padding-left:18px">'+wn+"</ul>";
+ }catch(err){last=null;o.textContent="Unable to evaluate: "+String(err.message||err).replace(/\bverified deals\b/gi,"corroborated deals");}
+ finally{btn.disabled=false}
+}
+async function lock(){if(!last){say("Run Evaluate first.");return}let s=$("e-subj").value.trim();if(!s){say("Give the call a name first.");return}
+ let r=await SB.rpc("lock_call",{p_subject:s,p_league:last.league,p_revenue:last.rev,p_stake:last.st,p_adj:last.ad});
+ if(r.error){say(r.error.message);return}let fp=r.data.hash.slice(0,12);last=null;await load();location.hash="calls";setTimeout(function(){say("Locked. Fingerprint "+fp+". Publish it to prove the date.")},80)}
+async function resolve(id){let v=Number($("ra"+id).value);if(!v||v<=0){say("Enter the actual number in $M.");return}
+ let r=await SB.rpc("resolve_call",{p_id:id,p_actual:v});if(r.error){say(r.error.message);return}let er=r.data.err_pct;await load();say("Resolved. Error "+f(er,1)+"%.")}
+async function verify(){let cs=D.calls,i,bad=0,c,ok;
+ for(i=0;i<cs.length;i++){c=cs[i];ok=(await sha(c.canon))===c.hash&&c.canon.split("|")[0]===c.prev_hash&&c.prev_hash===(i?cs[i-1].hash:"GENESIS");if(!ok&&!bad)bad=i+1}
+ let t=!cs.length?"NO CALLS":(bad?"CHAIN BROKEN @ "+bad:"CHAIN OK");$("cs").innerHTML="&#9679; "+(cs.length?(bad?"BROKEN":"OK"):"--");$("pl").innerHTML="&#9679; "+t+(cs.length&&!bad?" &middot; "+cs.length:"")}
+// Client-side research workspace. No new database tables or RPCs are required.
+const TABS=[
+ ["overview","Overview","Desk"],["deals","Deals","Desk"],["evaluate","Evaluate","Desk"],["calls","Calls","Desk"],["record","Track record","Desk"],
+ ["assets","Asset screener","Intelligence"],["comparables","Comparables","Intelligence"],["market","Market trends","Intelligence"],["research","Research monitor","Intelligence"],
+ ["valuation","Valuation lab","Analytics"],["scenarios","Scenario lab","Analytics"],["portfolio","Portfolio","Analytics"],["risk","Risk engine","Analytics"],["backtest","Backtest","Analytics"],["method","Method","Research"]
+];
+let TW=null,TWKEY="",assetFilter="",assetLeague="",assetWatch=false,assetSort="name";
+function tw(){let k="strycap_terminal_v1_"+(SES&&SES.user?SES.user.id:"guest");if(k!==TWKEY){TWKEY=k;TW={assets:[],watch:[],notes:[],positions:[]};try{let a=JSON.parse(localStorage.getItem(k));if(a)for(let f of Object.keys(TW))if(Array.isArray(a[f]))TW[f]=a[f]}catch(e){}}return TW}
+function twSave(){try{localStorage.setItem(TWKEY,JSON.stringify(tw()))}catch(e){alert("This browser could not save the workspace. Changes are available for this session only.")}}
+function tn(id){return num(id)}
+function ts(id){return $(id).value.trim()}
+function tf(x,d=1){return Number.isFinite(x)?f(x,d):"—"}
+function tm(x){return Number.isFinite(x)?(x<0?"−":"")+money(Math.abs(x)):"—"}
+function tp(x){return tf(x,1)+"%"}
+function tx(x){return tf(x,2)+"x"}
+function tr(label,id,value,step="any",min="",max=""){return '<label><span class="lb">'+esc(label)+'</span><input type="number" id="'+id+'" value="'+esc(value)+'" step="'+step+'"'+(min!==""?' min="'+min+'"':"")+(max!==""?' max="'+max+'"':"")+'></label>'}
+function tt(label,id,value="",placeholder=""){return '<label><span class="lb">'+esc(label)+'</span><input id="'+id+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'"></label>'}
+function tselect(label,id,opts){return '<label><span class="lb">'+esc(label)+'</span><select id="'+id+'">'+opts.map(x=>'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join("")+'</select></label>'}
+function panel(title,sub,body){return '<section class="pn tpanel">'+pnh(title,sub)+'<div class="pb">'+body+'</div></section>'}
+function table(headers,rows,empty="No records yet."){return '<div class="w"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join(""):'<tr><td colspan="'+headers.length+'" class="dm">'+esc(empty)+'</td></tr>')+'</tbody></table></div>'}
+function tout(id,html){let el=$(id);if(el)el.innerHTML=html}
+function terr(id,msg){tout(id,'<div class="talert" role="alert">'+esc(msg)+'</div>')}
+function tnotice(s){return '<p class="tnote">'+esc(s)+'</p>'}
+function ttiles(items){return '<div class="tmetrics">'+items.map(x=>'<div><span class="lb">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[2]||"")+'</small></div>').join("")+'</div>'}
+function tbtn(label,handler,kind=""){return '<button type="button" class="btn '+kind+'" onclick="'+handler+'">'+esc(label)+'</button>'}
+function tForm(fields,action){return '<div class="f tform">'+fields+'</div><div class="row tactions">'+action+'</div>'}
+function tkey(team,league){return team.trim().toLowerCase()+"|"+league.trim().toLowerCase()}
+function tassets(){let m=new Map();for(let d of D.deals){if(!d.team||!d.league||!d.announced)continue;let key=tkey(d.team,d.league),old=m.get(key);if(!old||d.announced>old.date){m.set(key,{key,team:d.team,league:d.league,revenue:d.revenue_m,value:d.implied_value_m,ebitda:null,debt:null,growth:null,country:"",date:d.announced,source:d.values_agree==1?"Logged · corroborated":"Logged · uncorroborated"})}}
+ for(let a of tw().assets){m.set(tkey(a.team,a.league),{...a,key:tkey(a.team,a.league),source:"Manual profile"})}return [...m.values()]}
+function tdropdown(id){return tselect("Load an asset",id,[["","Select asset"],...tassets().map((a,i)=>[String(i),a.team+" · "+a.league])])}
+function fillAsset(id,mapping){let v=$(id).value;if(v==="")return;let a=tassets()[Number(v)];if(!a)return;for(let [key,target] of Object.entries(mapping)){if($(target)&&a[key]!=null)$(target).value=a[key]}}
+function tAssetPage(){let fields=tt("Team / asset","ta-name")+tt("League","ta-league")+tt("Country / region","ta-country")+tr("Annual revenue ($M)","ta-rev","")+tr("Reference equity value ($M)","ta-value","")+tr("EBITDA ($M)","ta-ebitda","")+tr("Net debt ($M)","ta-debt","")+tr("Annual revenue growth (%)","ta-growth","")+tt("Valuation date (YYYY-MM-DD)","ta-date")+tt("Source / citation","ta-source");
+return head("INTELLIGENCE","Asset screener","Research, filter and track sports asset profiles.")+'<div class="tspace">'+panel("Universe","Deal-derived profiles are historical transaction snapshots, not live prices.",'<div class="row tfilters"><input id="ta-search" placeholder="Search asset or league" value="'+esc(assetFilter)+'" oninput="assetFilter=this.value;drawAssets()"><select id="ta-filter" onchange="assetLeague=this.value;drawAssets()"><option value="">All leagues</option>'+[...new Set(tassets().map(a=>a.league))].sort().map(l=>'<option '+(l===assetLeague?'selected':'')+'>'+esc(l)+'</option>').join("")+'</select><select onchange="assetSort=this.value;drawAssets()"><option value="name"'+(assetSort==="name"?" selected":"")+'>Team name</option><option value="value"'+(assetSort==="value"?" selected":"")+'>Value: high to low</option><option value="revenue"'+(assetSort==="revenue"?" selected":"")+'>Revenue: high to low</option></select><label class="tcheck"><input type="checkbox" '+(assetWatch?"checked":"")+' onchange="assetWatch=this.checked;drawAssets()"> Watchlist only</label></div><div id="ta-table"></div>')+panel("Add or update a research profile","Manual data is saved on this browser for your account; it does not become a corroborated deal.",tForm(fields,tbtn("Save profile","saveAsset()","pri"))+'<div id="ta-status" role="status"></div>')+'</div>'}
+function drawAssets(){let all=tassets(),w=tw().watch;let a=all.filter(x=>(!assetLeague||x.league===assetLeague)&&(!assetWatch||w.includes(x.key))&&[x.team,x.league,x.country].join(" ").toLowerCase().includes(assetFilter.toLowerCase())).sort((x,y)=>assetSort==="name"?x.team.localeCompare(y.team):(y[assetSort]??-Infinity)-(x[assetSort]??-Infinity));tout("ta-table",table(["Asset / profile","Revenue","Ref. equity","Equity/rev","EBITDA","Net debt","Growth","Watch"],a.map(x=>[esc(x.team)+'<small>'+esc(x.league+(x.country?" · "+x.country:""))+'<br>'+esc(x.date||"Undated")+" · "+esc(x.source)+(x.citation?" · "+esc(x.citation):"")+'</small>',tm(x.revenue),tm(x.value),x.revenue>0?tx(x.value==null?NaN:x.value/x.revenue):"—",tm(x.ebitda),tm(x.debt),x.growth==null?"—":tp(x.growth),tbtn(w.includes(x.key)?"★ Saved":"☆ Watch","toggleAssetWatch("+all.indexOf(x)+")")+(x.source==="Manual profile"?tbtn("Remove","removeAsset("+all.indexOf(x)+")"):"")]),"No matching profiles. Add a research profile or sign in as an admin to see logged deals."))}
+function saveAsset(){let team=ts("ta-name"),league=ts("ta-league"),revenue=tn("ta-rev"),value=tn("ta-value"),ebitda=tn("ta-ebitda"),debt=tn("ta-debt"),growth=tn("ta-growth"),date=ts("ta-date"),citation=ts("ta-source");if(!team||!league||!(revenue>0)|| (value!=null&&value<0)||!citation||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))){terr("ta-status","Enter team, league, positive revenue, valid date and source; reference value must be nonnegative.");return}
+ let a={team,league,revenue,value,ebitda,debt,growth,date,citation,country:ts("ta-country")},w=tw();w.assets=w.assets.filter(x=>tkey(x.team,x.league)!==tkey(team,league));w.assets.push(a);twSave();render()}
+function toggleAssetWatch(i){let a=tassets()[i];if(!a)return;let w=tw();w.watch=w.watch.includes(a.key)?w.watch.filter(k=>k!==a.key):[...w.watch,a.key];twSave();drawAssets()}
+function removeAsset(i){let a=tassets()[i];if(!a)return;let w=tw();w.assets=w.assets.filter(x=>tkey(x.team,x.league)!==a.key);twSave();render()}
+function tcDeals(){return D.deals.filter(d=>d.values_agree==1&&["SALE","STAKE"].includes(String(d.deal_type).toUpperCase())&&Number.isFinite(d.value_rev)&&d.value_rev>0&&d.revenue_m>0&&d.stake_pct>0&&d.stake_pct<=100&&d.price_m>0)}
+function vComparables(){return head("INTELLIGENCE","Comparables","Compare corroborated equity acquisitions, with dated observations and transparent denominators.")+'<div class="tspace">'+panel("Transaction universe","SALE and STAKE only · two-price corroboration is not an official verification.",'<div class="row tfilters"><input id="tc-league" placeholder="League (blank = all)" oninput="drawComps()"><input id="tc-min" type="number" min="0" placeholder="Minimum revenue ($M)" oninput="drawComps()"></div><div id="tc-out"></div>')+panel("Compare asset profiles","Manual profiles and historical reference values are not corroborated comparables.",'<div id="tc-assets"></div>')+'</div>'}
+function drawComps(){let league=ts("tc-league").toLowerCase(),min=tn("tc-min")||0,a=tcDeals().filter(d=>(!league||d.league.toLowerCase()===league)&&d.revenue_m>=min),mult=a.map(d=>d.value_rev);tout("tc-out",ttiles([["Observations",String(a.length)],["Median",mult.length?tx(pct(mult,.5)):"—"],["25th percentile",mult.length?tx(pct(mult,.25)):"—"],["75th percentile",mult.length?tx(pct(mult,.75)):"—"]])+table(["Team / date","League","Stake","Price","Revenue","Equity/rev"],a.sort((x,y)=>y.value_rev-x.value_rev).map(d=>[esc(d.team)+"<small>"+esc(d.announced)+"</small>",esc(d.league),tp(d.stake_pct),tm(d.price_m),tm(d.revenue_m),tx(d.value_rev)]),"No qualifying deals accessible to this account."));tout("tc-assets",table(["Asset","League","Revenue","Equity value","Equity/rev","EV/EBITDA"],tassets().map(a=>[esc(a.team),esc(a.league),tm(a.revenue),tm(a.value),a.value!=null&&a.revenue>0?tx(a.value/a.revenue):"—",a.value!=null&&a.debt!=null&&a.ebitda>0?tx((a.value+a.debt)/a.ebitda):"—"])))}
+function vMarket(){return head("INTELLIGENCE","Market trends","Track observed franchise deal pricing, not live security prices.")+'<div class="tspace">'+panel("Annual transaction multiples","Median equity value / revenue by calendar year. Changes in deal mix can distort the series.",'<input id="tm-league" placeholder="League filter (blank = all)" oninput="drawMarket()"><div id="tm-out"></div>')+'</div>'}
+function tBars(items){let max=Math.max(1,...items.map(x=>x.value));return '<div class="tchart">'+items.map(x=>'<div class="tbar"><span>'+esc(x.label)+'</span><div><i style="width:'+Math.max(0,x.value/max*100)+'%"></i></div><span>'+esc(x.detail)+'</span></div>').join("")+'</div>'}
+function drawMarket(){let league=ts("tm-league").toLowerCase(),d=tcDeals().filter(x=>!league||x.league.toLowerCase()===league),groups=new Map();for(let x of d){let y=String(x.announced).slice(0,4);if(!/^\d{4}$/.test(y))continue;if(!groups.has(y))groups.set(y,[]);groups.get(y).push(x.value_rev)}let rows=[...groups].sort((a,b)=>a[0].localeCompare(b[0])).map(([year,m])=>({year,n:m.length,median:pct(m,.5),lo:pct(m,.25),hi:pct(m,.75)}));tout("tm-out",rows.length?tBars(rows.map(x=>({label:x.year,value:x.median,detail:tx(x.median)+" · n="+x.n})))+table(["Year","Deals","Median","P25","P75"],rows.map(x=>[x.year,x.n,tx(x.median),tx(x.lo),tx(x.hi)]))+tnotice("This is a transaction multiple series, not a total-return or investable index."):'<p class="dm">No qualifying historical deals available.</p>')}
+function safeURL(s){try{let u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:null}catch(e){return null}}
+function vResearch(){return head("INTELLIGENCE","Research monitor","Maintain a source-linked watchlist of news and transaction developments.")+'<div class="tspace">'+panel("Research log","Manually curated; no live news feed is connected.",table(["Date","Asset / headline","Source","Notes",""],tw().notes.map((n,i)=>[esc(n.date),esc(n.asset)+"<small>"+esc(n.title)+"</small>",'<a class="tlink" target="_blank" rel="noopener noreferrer" href="'+esc(safeURL(n.url)||"#")+'">'+esc(n.source)+'</a>',esc(n.note),tbtn("Remove","removeResearch("+i+")")]),"No saved research items."))+panel("Add research item","Save a link and your interpretation, not a fabricated headline.",tForm(tt("Asset / league","tr-asset")+tt("Headline","tr-title")+tt("Source name","tr-source")+tt("Article URL","tr-url")+tt("Published date (YYYY-MM-DD)","tr-date")+tt("Research note","tr-note"),tbtn("Save research","saveResearch()","pri"))+'<div id="tr-status"></div>')+'</div>'}
+function saveResearch(){let asset=ts("tr-asset"),title=ts("tr-title"),source=ts("tr-source"),url=safeURL(ts("tr-url")),date=ts("tr-date"),note=ts("tr-note");if(!asset||!title||!source||!url||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))){terr("tr-status","Enter an asset, headline, source, valid HTTP(S) URL and publication date.");return}tw().notes.unshift({asset,title,source,url,date,note});twSave();render()}
+function removeResearch(i){tw().notes.splice(i,1);twSave();render()}
+function vValuation(){return head("ANALYTICS","Valuation lab","Compare equity/revenue, EV/EBITDA and discounted cash flow models.")+'<div class="tspace">'+panel("Model inputs","All amounts in USD millions. Enter assumptions; no live financial feed is connected.",tdropdown("tv-pick")+'<div class="row tactions">'+tbtn("Load financial profile","fillAsset(\'tv-pick\',{revenue:\'tv-rev\',ebitda:\'tv-ebitda\',debt:\'tv-debt\',growth:\'tv-growth\'})")+'</div>'+tForm(tr("Revenue ($M)","tv-rev","")+tr("EBITDA ($M)","tv-ebitda","")+tr("Net debt ($M)","tv-debt","")+tr("Equity / revenue multiple","tv-rm","")+tr("EV / EBITDA multiple","tv-em","")+tr("Year 0 unlevered FCF ($M)","tv-fcf","")+tr("Annual FCF growth (%)","tv-growth",5)+tr("Discount rate / WACC (%)","tv-wacc",10)+tr("Terminal growth (%)","tv-tg",2)+tr("Forecast years","tv-years",5,1,1,30)+tr("Stake (%)","tv-stake",100,1,0.01,100),tbtn("Calculate valuation","runValuationLab()","pri")))+panel("Valuation results","Equity value is comparable after subtracting net debt from enterprise-value methods.",'<div id="tv-out" aria-live="polite"><p class="dm">Enter assumptions and calculate.</p></div>')+'</div>'}
+function tDCF(fcf,g,w,t,n){let rows=[],pv=0;for(let i=1;i<=n;i++){let flow=fcf*Math.pow(1+g,i),p=flow/Math.pow(1+w,i);pv+=p;rows.push({i,flow,p})}let term=rows[n-1].flow*(1+t)/(w-t),pvt=term/Math.pow(1+w,n);return {ev:pv+pvt,pv,pvt,rows}}
+function runValuationLab(){let rev=tn("tv-rev"),eb=tn("tv-ebitda"),nd=tn("tv-debt"),rm=tn("tv-rm"),em=tn("tv-em"),fcf=tn("tv-fcf"),g=tn("tv-growth"),w=tn("tv-wacc"),t=tn("tv-tg"),n=tn("tv-years"),stake=tn("tv-stake");if(!(stake>0&&stake<=100)){terr("tv-out","Stake must be greater than zero and no more than 100%.");return}
+ let results=[],dc=null,warnings=[];if(rev>0&&rm>0)results.push(["Equity / revenue",rev*rm,null]);else warnings.push("Revenue model needs positive revenue and an equity/revenue multiple.");
+ if(eb>0&&em>0&&nd!==null)results.push(["EV / EBITDA",eb*em-nd,eb*em]);else warnings.push("EBITDA model needs positive EBITDA, a positive multiple and net debt (enter 0 if none).");
+ if(fcf!==null&&fcf>0&&nd!==null&&g!==null&&g>-100&&w!==null&&w>0&&t!==null&&t>-100&&w>t&&Number.isInteger(n)&&n>=1&&n<=30){dc=tDCF(fcf,g/100,w/100,t/100,n);if(Number.isFinite(dc.ev))results.push(["DCF",dc.ev-nd,dc.ev]);else dc=null}else warnings.push("DCF needs positive FCF, net debt, valid growth, WACC above terminal growth and 1–30 years.");
+ if(!results.length){terr("tv-out",warnings.join(" "));return}tout("tv-out",ttiles(results.map(r=>[r[0],tm(r[1]*stake/100),tf(stake,1)+"% equity stake"]))+table(["Method","Enterprise value","Total equity","Stake equity"],results.map(r=>[r[0],tm(r[2]),tm(r[1]),tm(r[1]*stake/100)]))+(dc?'<h3>DCF cash flow schedule</h3>'+table(["Year","Unlevered FCF","Present value"],dc.rows.map(r=>[r.i,tm(r.flow),tm(r.p)]))+ttiles([["PV forecast",tm(dc.pv)],["PV terminal",tm(dc.pvt)],["Terminal share",tp(dc.pvt/dc.ev*100)] ]):"")+warnings.map(tnotice).join("")+tnotice("DCF assumes constant annual growth and year-end cash flows. Net debt can be negative for net cash. Values may be negative if liabilities exceed enterprise value."))}
+function vScenarios(){return head("ANALYTICS","Scenario lab","Stress test a franchise valuation using independent revenue and multiple assumptions.")+'<div class="tspace">'+panel("Scenario inputs","Growth is annual; multiples use equity/revenue. Bear and bull cases are assumptions, not probability bounds.",tForm(tr("Current revenue ($M)","ts-rev","")+tr("Holding period (years)","ts-years",5,1,1,30)+tr("Stake (%)","ts-stake",100)+tr("Entry cost ($M, optional)","ts-cost","")+tr("Bear growth (%)","ts-bg",0)+tr("Base growth (%)","ts-mg",5)+tr("Bull growth (%)","ts-ug",10)+tr("Bear exit multiple","ts-bm",3)+tr("Base exit multiple","ts-mm",4)+tr("Bull exit multiple","ts-um",5),tbtn("Run scenarios","runScenarios()","pri")))+panel("Scenario outcomes","Exit values and investment returns excluding distributions, fees and tax.",'<div id="ts-out" aria-live="polite"><p class="dm">Run scenarios to explore results.</p></div>')+'</div>'}
+function tExit(rev,g,n,m,stake){return rev*Math.pow(1+g/100,n)*m*stake/100}
+function runScenarios(){let rev=tn("ts-rev"),n=tn("ts-years"),st=tn("ts-stake"),cost=tn("ts-cost"),pairs=[["Bear",tn("ts-bg"),tn("ts-bm")],["Base",tn("ts-mg"),tn("ts-mm")],["Bull",tn("ts-ug"),tn("ts-um")]];if(!(rev>0&&Number.isInteger(n)&&n>=1&&n<=30&&st>0&&st<=100&&(cost===null||cost>0))||pairs.some(x=>x[1]===null||x[1]<=-100||!(x[2]>0))){terr("ts-out","Enter positive revenue, valid stake, holding years, growth above −100%, positive multiples and optional positive entry cost.");return}
+ let rows=pairs.map(([label,g,m])=>({label,g,m,revenue:rev*Math.pow(1+g/100,n),exit:tExit(rev,g,n,m,st)}));if(rows.some(x=>!Number.isFinite(x.exit))){terr("ts-out","Assumptions are too large.");return}tout("ts-out",ttiles(rows.map(x=>[x.label,tm(x.exit),cost?tp((Math.pow(x.exit/cost,1/n)-1)*100)+" annualized return":"Exit stake value"]))+tBars(rows.map(x=>({label:x.label,value:x.exit,detail:tm(x.exit)})))+table(["Scenario","Exit revenue","Multiple","Stake value","MOIC","IRR"],rows.map(x=>[x.label,tm(x.revenue),tx(x.m),tm(x.exit),cost?tx(x.exit/cost):"—",cost?tp((Math.pow(x.exit/cost,1/n)-1)*100):"—"]))+tnotice("IRR assumes one initial purchase and one exit, with no interim cash flows."))}
+function vPortfolio(){return head("ANALYTICS","Portfolio","Build a hypothetical basket of sports equity stakes and assess exit returns.")+'<div class="tspace">'+panel("Holdings","Browser-local scenario portfolio; not connected to brokerage or real transactions.",'<div id="tp-summary"></div>')+panel("Add holding","Use entry cost and a projected equity/revenue multiple. Volatility is an assumed annual valuation risk.",tdropdown("tp-pick")+'<div class="row tactions">'+tbtn("Load asset","fillAsset(\'tp-pick\',{team:\'tp-name\',league:\'tp-league\',country:\'tp-country\',revenue:\'tp-rev\',growth:\'tp-growth\'})")+'</div>'+tForm(tt("Asset","tp-name")+tt("League","tp-league")+tt("Region","tp-country")+tt("Currency exposure (e.g. EUR)","tp-currency","USD")+tr("Current annual revenue ($M)","tp-rev","")+tr("Stake (%)","tp-stake",100)+tr("Entry cost ($M)","tp-cost","")+tr("Annual revenue growth (%)","tp-growth",5)+tr("Exit equity/revenue multiple","tp-mult",4)+tr("Annual log-value volatility (%)","tp-vol",25),tbtn("Add holding","savePosition()","pri"))+'<div id="tp-status"></div>')+'</div>'}
+function savePosition(){let p={name:ts("tp-name"),league:ts("tp-league"),country:ts("tp-country")||"Unspecified",currency:ts("tp-currency").toUpperCase()||"USD",rev:tn("tp-rev"),stake:tn("tp-stake"),cost:tn("tp-cost"),growth:tn("tp-growth"),mult:tn("tp-mult"),vol:tn("tp-vol")};if(!p.name||!p.league||!(p.rev>0&&p.stake>0&&p.stake<=100&&p.cost>0&&p.growth!==null&&p.growth>-100&&p.mult>0&&p.vol!==null&&p.vol>=0&&p.vol<=200)){terr("tp-status","Complete asset, league, positive revenue/cost/multiple, stake 0–100%, growth > −100% and volatility 0–200%.");return}
+ tw().positions.push(p);twSave();render()}
+function delPosition(i){tw().positions.splice(i,1);twSave();render()}
+function exposure(ps,key){let total=ps.reduce((s,p)=>s+p.cost,0),m=new Map();for(let p of ps)m.set(p[key],(m.get(p[key])||0)+p.cost);return [...m].sort((a,b)=>b[1]-a[1]).map(([label,value])=>({label,value,detail:total?tp(value/total*100):"—"}))}
+function drawPortfolio(){let ps=tw().positions;if(!ps.length){tout("tp-summary",'<p class="dm">No holdings yet. Add a hypothetical investment below.</p>');return}
+ let n=5,total=ps.reduce((s,p)=>s+p.cost,0),vals=ps.map(p=>tExit(p.rev,p.growth,n,p.mult,p.stake)),exit=vals.reduce((a,b)=>a+b,0);tout("tp-summary",ttiles([["Invested capital",tm(total)],["5-year modeled exit",tm(exit)],["MOIC",tx(exit/total)],["Annualized return",tp((Math.pow(exit/total,1/n)-1)*100)]])+table(["Holding","League","Stake","Entry cost","5y modeled exit","MOIC",""],ps.map((p,i)=>[esc(p.name),esc(p.league),tp(p.stake),tm(p.cost),tm(vals[i]),tx(vals[i]/p.cost),tbtn("Remove","delPosition("+i+")")]))+'<div class="tgrid3">'+["league","country","currency"].map(k=>'<div><h3>'+esc(k==="country"?"Region":k==="currency"?"Currency exposure":"League exposure")+'</h3>'+tBars(exposure(ps,k))+'</div>').join("")+'</div>'+tnotice("Exposure uses original invested capital; all amounts already in USD. Currency labels do not imply FX conversion. Returns assume no distributions or fees."))}
+function vRisk(){return head("ANALYTICS","Risk engine","Stress test your hypothetical holdings and simulate portfolio exit values.")+'<div class="tspace">'+panel("Risk assumptions","Assumed log-value shocks; one common factor and independent asset shocks. No empirical calibration.",tForm(tr("Horizon (years)","tk-years",5,1,1,30)+tr("Revenue stress (%)","tk-rev",-20)+tr("Multiple stress (%)","tk-mult",-15)+tr("Common factor correlation (0–1)","tk-corr",0.35,.05,0,1)+tr("Simulations","tk-n",5000,1000,1000,20000)+tr("Random seed","tk-seed",42,1),tbtn("Run risk simulation","runRisk()","pri"))+tnotice("Uses the holdings in Portfolio. A fixed seed makes runs reproducible."))+panel("Risk results","Percentiles describe the assumed simulation, not guaranteed loss limits.",'<div id="tk-out" aria-live="polite"><p class="dm">Add holdings and run the simulation.</p></div>')+'</div>'}
+function tRng(seed){let x=seed>>>0;return ()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return (x+1)/4294967297}}
+function tNormal(r){return Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r())}
+function tSim(ps,n,count,corr,seed){let r=tRng(seed),base=ps.map(p=>tExit(p.rev,p.growth,n,p.mult,p.stake)),out=[];for(let i=0;i<count;i++){let common=tNormal(r),sum=0;for(let j=0;j<ps.length;j++){let sigma=ps[j].vol/100*Math.sqrt(n),z=Math.sqrt(corr)*common+Math.sqrt(1-corr)*tNormal(r);sum+=base[j]*Math.exp(sigma*z-.5*sigma*sigma)}out.push(sum)}return out}
+function runRisk(){let ps=tw().positions,n=tn("tk-years"),rs=tn("tk-rev"),ms=tn("tk-mult"),corr=tn("tk-corr"),count=tn("tk-n"),seed=tn("tk-seed");if(!ps.length){terr("tk-out","Add at least one hypothetical holding in Portfolio.");return}
+ if(!(Number.isInteger(n)&&n>=1&&n<=30&&rs!==null&&rs>=-100&&ms!==null&&ms>=-100&&corr!==null&&corr>=0&&corr<=1&&Number.isInteger(count)&&count>=1000&&count<=20000&&Number.isInteger(seed))){terr("tk-out","Check horizon, stress percentages (≥ −100), correlation 0–1, simulation count 1,000–20,000 and integer seed.");return}
+ let cost=ps.reduce((s,p)=>s+p.cost,0),base=ps.reduce((s,p)=>s+tExit(p.rev,p.growth,n,p.mult,p.stake),0),stressed=base*(1+rs/100)*(1+ms/100),v=tSim(ps,n,count,corr,seed);if(v.some(x=>!Number.isFinite(x))||!Number.isFinite(base)||base<=0){terr("tk-out","Assumptions are too extreme for numerical simulation.");return}
+ let q5=pct(v,.05),q50=pct(v,.5),q95=pct(v,.95),tail=v.filter(x=>x<=q5),es=tail.reduce((a,b)=>a+b,0)/tail.length,loss=v.filter(x=>x<cost).length/v.length*100;
+ let lo=Math.min(...v),hi=Math.max(...v),bins=Array(12).fill(0);for(let x of v)bins[Math.min(11,Math.floor((x-lo)/(hi-lo||1)*12))]++;tout("tk-out",ttiles([["Base exit",tm(base)],["Stressed exit",tm(stressed)],["5th percentile",tm(q5)],["Median exit",tm(q50)],["95th percentile",tm(q95)],["Below entry cost",tp(loss)],["Mean bottom 5% exit",tm(es)]])+tBars(bins.map((x,i)=>({label:tm(lo+(hi-lo)*i/12),value:x,detail:String(x)})))+tnotice("Distribution assumes lognormal exit values and the specified common correlation. The −½ variance adjustment preserves modeled mean exit. No FX moves, cash flows, fees, illiquidity or default are explicitly modeled."))}
+function vBacktest(){return head("ANALYTICS","Historical backtest","Test historical out-of-sample revenue-multiple estimates against transaction prices.")+'<div class="tspace">'+panel("Replay controls","Uses only deals announced strictly before each test transaction; no same-day or future deals.",tForm(tr("Minimum prior observations","tb-min",3,1,3,100),tbtn("Run historical replay","runBacktest()","pri")))+panel("Replay results","League median vs all-league median; errors measured as absolute percentage error.",'<div id="tb-out" aria-live="polite"><p class="dm">Run the replay with logged, corroborated transactions.</p></div>')+'</div>'}
+function runBacktest(){let min=tn("tb-min");if(!Number.isInteger(min)||min<3||min>100){terr("tb-out","Enter an integer of 3–100 observations.");return}
+ let ds=tcDeals().filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.announced)).sort((a,b)=>a.announced.localeCompare(b.announced)),rows=[],skip=0;for(let d of ds){let prior=ds.filter(x=>x.announced<d.announced),l=prior.filter(x=>x.league.toLowerCase()===d.league.toLowerCase());if(l.length<min||prior.length<min){skip++;continue}let a=l.map(x=>x.value_rev),p=prior.map(x=>x.value_rev),scale=d.revenue_m*d.stake_pct/100,pred=pct(a,.5)*scale,base=pct(p,.5)*scale,err=Math.abs(pred-d.price_m)/d.price_m,be=Math.abs(base-d.price_m)/d.price_m,hit=d.price_m>=pct(a,.25)*scale&&d.price_m<=pct(a,.75)*scale;rows.push({d,pred,base,err,be,hit,n:l.length})}
+ if(!rows.length){terr("tb-out","Not enough dated, corroborated equity deals with prior same-league comparables. "+skip+" observations excluded.");return}let avg=k=>rows.reduce((s,x)=>s+x[k],0)/rows.length*100;tout("tb-out",ttiles([["Scored deals",String(rows.length)],["Excluded",String(skip)],["League median MAPE",tp(avg("err"))],["All-league MAPE",tp(avg("be"))],["In IQR range",tp(avg("hit"))]])+table(["Deal / date","Prior comps","Predicted","Actual","Model error","Baseline error"],rows.map(x=>[esc(x.d.team)+"<small>"+esc(x.d.announced)+"</small>",x.n,tm(x.pred),tm(x.d.price_m),tp(x.err*100),tp(x.be*100)]))+tnotice("This is a retrospective replay, not prospective timestamped performance. Revenue availability at announcement is not independently corroborated; selection and reporting bias remain."))}
+function terminalAfterRender(r){if(r==="assets")drawAssets();if(r==="comparables")drawComps();if(r==="market")drawMarket();if(r==="portfolio")drawPortfolio()}
+
+for(let t of TABS){if(!R.includes(t[0])){R.push(t[0]);NM.push(t[1]);IC.push("M4 4h16v16H4zM8 15l4-5 3 3 3-5")}}
+function render(){let r=route(),h="",group="";
+ for(let t of TABS){if(t[2]!==group){group=t[2];h+='<div class="lb nl">'+esc(group)+'</div>'}let i=R.indexOf(t[0]);h+='<a href="#'+t[0]+'"'+(t[0]===r?' class="on" aria-current="page"':"")+'><svg viewBox="0 0 24 24"><path d="'+IC[i]+'"/></svg>'+esc(t[1])+'</a>'}
+ h+='<a href="#login"'+(r==="login"?' class="on" aria-current="page"':"")+'><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-8 16-8 16 0"/></svg>Account</a>';
+ $("nav").innerHTML=h;$("cr").textContent=NM[R.indexOf(r)]||"Sign in";$("ban").hidden=!ERR;if(ERR)$("ban").firstElementChild.textContent=ERR;$("clr").hidden=true;
+ const pages={overview:gate(vOverview,1),deals:gate(vDeals,1),evaluate:gate(vEval,0),calls:vCalls,record:vRecord,method:vMethod,login:vLogin,assets:tAssetPage,comparables:vComparables,market:vMarket,research:vResearch,valuation:vValuation,scenarios:vScenarios,portfolio:vPortfolio,risk:vRisk,backtest:vBacktest};
+ $("pg").innerHTML=(pages[r]||vRecord)()+'<div class="foot">STRYCAP &middot; DEAL INTELLIGENCE &middot; '+D.deals.length+' DEALS &middot; '+D.calls.length+' CALLS<br>For information and education only. Not investment, legal or tax advice and not an offer or recommendation. Estimates are model outputs from limited public data and can be wrong. Past accuracy does not predict future accuracy.</div>';
+ terminalAfterRender(r);verify().catch(()=>{});after();
+}
+$("q").oninput=function(){Q=this.value;if(ROLE==="admin"){if(route()!=="deals")location.hash="deals";else render()}else{assetFilter=Q;if(route()!=="assets")location.hash="assets";else{if($("ta-search"))$("ta-search").value=Q;drawAssets()}}};
+setInterval(tick,30000);tick();load();
+</script></body></html>
