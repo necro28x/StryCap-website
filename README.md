@@ -1,8 +1,7 @@
 STRYCAP | Sports Asset Intelligence
 Sports finance research, franchise valuation, transaction intelligence and portfolio risk analytics.
 
-Live deployment
-Overview
+
 STRYCAP is an independent financial analytics platform designed to support research into privately owned sports franchises. Unlike publicly traded equities, sports assets do not have continuously observable market prices. STRYCAP addresses this information gap by combining historical transaction data, comparable valuations, scenario modelling and portfolio risk analysis in one research workspace.
 
 The project draws on concepts from investment banking, private equity and quantitative finance, applying them to the sports asset market.
